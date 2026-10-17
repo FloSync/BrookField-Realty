@@ -14,20 +14,33 @@
 # runtime — only CF_ACCOUNT_ID / CF_D1_DATABASE_ID / CF_API_TOKEN env vars
 # are needed (see .env.example).
 
-name = "brookfield-realty"
-compatibility_date = "2026-09-01"
+name = "brookfield-realty-staging"
+main = ".open-next/worker.js"
+compatibility_date = "2026-10-17"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = ".open-next/assets"
+binding = "ASSETS"
+
+[[services]]
+binding = "WORKER_SELF_REFERENCE"
+service = "brookfield-realty-staging"
+
+[images]
+binding = "IMAGES"
 
 [[d1_databases]]
 binding = "DB"
-database_name = "brookfield-db"
-database_id = "REPLACE_WITH_REAL_DATABASE_ID_AFTER_RUNNING_WRANGLER_D1_CREATE"
+database_name = "brookfield-db-staging"
+database_id = "STAGING_D1_DATABASE_ID_PLACEHOLDER"
 
 # Phase 3: CV storage for career applications. Only needed once deployed
 # directly to Cloudflare Pages/Workers (see src/server/storage/README.md) —
 # local dev falls back to the filesystem automatically.
 [[r2_buckets]]
 binding = "RESUMES"
-bucket_name = "brookfield-resumes"
+bucket_name = "brookfield-resumes-staging"
 
 # Phase 3: outbound enquiry notifications via Cloudflare Email Routing —
 # the $0 option, see COST_NOTES.md. Requires a destination address verified
