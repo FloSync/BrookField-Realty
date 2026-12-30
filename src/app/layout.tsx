@@ -3,6 +3,7 @@ import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { PublicChrome } from "@/components/layout/PublicChrome";
+import { FestiveSeason } from "@/components/festive/FestiveSeason";
 
 export const metadata: Metadata = {
   title: {
@@ -22,7 +23,9 @@ export default function RootLayout({
     <html lang="en" className="h-full antialiased">
       <body className="min-h-full flex flex-col">
         <PublicChrome>
-          <Header />
+          <FestiveSeason>
+            <Header />
+          </FestiveSeason>
         </PublicChrome>
         <main className="flex-1">{children}</main>
         <PublicChrome>
